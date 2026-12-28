@@ -33,11 +33,41 @@ nix run github:jmckeevicentes/omnigent-flake -- --version
 }
 ```
 
+### Web UI at boot
+
+```nix
+services.omnigent = {
+  enable = true;
+  harnesses = with pkgs; [ claude-code ];
+  # Directories agents may work in (the service user needs normal permissions on them).
+  paths = [ "/home/alice/src/my-project" ];
+  # environmentFile = "/run/secrets/omnigent.env";  # e.g. ANTHROPIC_API_KEY=...
+  # server = "https://omnigent.example.com";        # host on a remote server instead
+};
+```
+
+This adds an `omnigent` systemd system service, started at boot, running as a
+dedicated `omnigent` user with its data in `/var/lib/omnigent`. In local mode
+it runs the local server, with the web UI at <http://127.0.0.1:6767>, and
+registers the machine as a host.
+
+The service is hardened: the rest of the filesystem is read-only, `/home` is
+hidden except for `paths`, and it can't gain privileges (no `sudo`). To share a
+project, give the `omnigent` group access to it, e.g.
+`chgrp -R omnigent ~/src/my-project && chmod -R g+rwX ~/src/my-project`,
+and add yourself to the group.
+
+Log harnesses in as the service user, e.g. `sudo -u omnigent -H claude`, or
+use `environmentFile` for API keys. Manage it with
+`systemctl status|restart omnigent` and `journalctl -u omnigent`. Don't also
+run `omnigent host enable`.
+
 ## Home Manager
 
 ```nix
 imports = [ inputs.omnigent.homeManagerModules.default ];
 programs.omnigent.enable = true;
+programs.omnigent.service.enable = true;  # optional: web UI service (starts at login)
 ```
 
 ## Overlay

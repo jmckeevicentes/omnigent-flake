@@ -154,6 +154,10 @@
         };
       });
 
+      checks = lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (system: {
+        nixos-service = import ./nix/test.nix self { pkgs = nixpkgs.legacyPackages.${system}; };
+      });
+
       formatter = forAllSystems (pkgs: pkgs.nixfmt);
     };
 }
