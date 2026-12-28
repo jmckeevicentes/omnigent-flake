@@ -1,0 +1,15 @@
+# Thin wrapper project: pins the upstream omnigent release from PyPI so
+# uv2nix can build it from a reproducible uv.lock. The PyPI wheel ships the
+# prebuilt web UI, so no pnpm/node build is needed here.
+#
+# To update: bump the version below, then run `nix run .#lock`.
+[project]
+name = "omnigent-nix"
+version = "0.27.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "omnigent[linux-bwrap]==0.27.0",
+]
+
+[tool.uv]
+package = false
