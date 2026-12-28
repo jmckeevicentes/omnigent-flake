@@ -70,6 +70,10 @@ programs.omnigent.enable = true;
 programs.omnigent.service.enable = true;  # optional: web UI service (starts at login)
 ```
 
+> **Untested:** `programs.omnigent.service` (the Home Manager user service) has
+> never been run, only evaluated. Bugs are likely; please report any you hit.
+> The NixOS `services.omnigent` service is covered by a VM test.
+
 ## Overlay
 
 ```nix

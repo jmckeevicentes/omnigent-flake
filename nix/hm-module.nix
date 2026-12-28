@@ -28,6 +28,7 @@ in
       description = "Harness CLIs to install from nixpkgs alongside omnigent.";
     };
 
+    # UNTESTED: this service has never been run, only evaluated; bugs are likely.
     # Starts at login; for start-at-boot also enable lingering for the user
     # (NixOS: `users.users.<name>.linger = true`).
     service = service.options;
